@@ -319,6 +319,26 @@ class PkgUI:
                         self.selected = len(self.log_lines) - 1
                         self.scroll = 0
                         self.status = "Info loaded in log view."
+                    elif label == "updating pacmangr from github":
+                        result = result
+                        status = getattr(result, "status", "")
+                        commit = getattr(result, "commit", "")[:8]
+                        detail = getattr(result, "detail", "")
+                        if status == "updated":
+                            self.status = f"Pacmangr updated to {commit}. Restart to use it."
+                            self.log(self.status)
+                        elif status == "current":
+                            self.status = f"Pacmangr is already up to date ({commit})."
+                            self.log(self.status)
+                        elif status == "unsupported":
+                            self.status = "Self-update unsupported for this install (use pacman)."
+                            self.log(detail or self.status)
+                        elif status == "local_changes":
+                            self.status = "Self-update skipped: local source changes present."
+                            self.log(detail or self.status)
+                        else:
+                            self.status = f"Self-update failed: {detail or 'unknown error'}"
+                            self.log(self.status)
                     else:
                         self.status = f"{label} finished."
 
@@ -1213,6 +1233,15 @@ class PkgUI:
             self.events.put(("download_line", (job_id, buffer.strip())))
         return proc.wait()
 
+    def choose_flatpak_scope(self) -> str | None:
+        value = self.prompt("Flatpak scope [user/system/cancel]", secret=False).strip().lower()
+        if value in {"u", "user"}:
+            return "user"
+        if value in {"s", "system"}:
+            return "system"
+        self.status = "Install cancelled (no flatpak scope selected)."
+        return None
+
     def install_selected(self) -> None:
         targets = self.operation_targets()
         if not targets:
@@ -1230,14 +1259,31 @@ class PkgUI:
         ):
             self.status = "Install cancelled."
             return
-        pairs, skipped = self.package_command_pairs(targets, "install")
+
+        flatpak_targets = [item for item in targets if item.source == "flatpak"]
+        install_scope = "user"
+        if flatpak_targets:
+            chosen = self.choose_flatpak_scope()
+            if chosen is None:
+                return
+            install_scope = chosen
+
+        pairs: list[tuple[PackageItem, list[str]]] = []
+        skipped: list[PackageItem] = []
+        for item in targets:
+            cmd = item.install_command(self.tools, install_scope=install_scope)
+            if cmd:
+                pairs.append((item, cmd))
+            else:
+                skipped.append(item)
         if skipped:
             self.log("Skipped install targets: " + self.package_summary(skipped))
         if not pairs:
             self.status = "No usable install command for this package."
             return
         items = [item for item, _ in pairs]
-        if not self.confirm(f"Install {self.package_summary(items)}?"):
+        scope_note = f" (flatpak: {install_scope})" if flatpak_targets else ""
+        if not self.confirm(f"Install {self.package_summary(items)}{scope_note}?"):
             self.status = "Install cancelled."
             return
         grouped = self.collapse_package_commands(pairs)
@@ -1279,6 +1325,19 @@ class PkgUI:
             self.status = "Update cancelled."
             return
         self.start_background_commands("updating packages", commands, "update")
+
+    def self_update_from_github(self) -> None:
+        if not self.confirm("Update Pacmangr from the official GitHub repo now?"):
+            self.status = "Self-update cancelled."
+            return
+        self.status = "Checking GitHub for Pacmangr updates..."
+
+        def job() -> object:
+            from .self_update import check_and_apply_update
+
+            return check_and_apply_update()
+
+        self.spawn_job("updating pacmangr from github", job)
 
     def version_cache_manager(self, item: PackageItem) -> str:
         if item.source in {"pacman", "aur", "aur/local"} or item.manager in {
@@ -1525,6 +1584,9 @@ class PkgUI:
         if ch == ord("u"):
             self.update_system()
             return
+        if ch == ord("U"):
+            self.self_update_from_github()
+            return
         if ch == ord("v"):
             self.show_info()
             return
@@ -1621,6 +1683,7 @@ class PkgUI:
             "e run the focused installed AppImage",
             "x remove focused installed package or selected packages",
             "u update package ecosystems in the background",
+            "U self-update pacmangr from official GitHub",
             "v show package info in log view",
             "V list available/cached versions",
             "r refresh current section",
@@ -2051,7 +2114,7 @@ class PkgUI:
         if self.marked and "selected:" not in status:
             status = f"{status}  | selected:{len(self.marked)}"
         self.safe_addstr(y + 1, 1, pad(status, w - 2), curses.color_pair(3))
-        keys = "/ search  Space select  Enter install  e run AppImage  x remove  V versions  u update  ? help"
+        keys = "/ search  Space select  Enter install  e run AppImage  x remove  V versions  u update  U self-update  ? help"
         self.safe_addstr(y + 2, 1, pad(keys, w - 2), curses.A_DIM)
 
     def clear_line(self, y: int) -> None:

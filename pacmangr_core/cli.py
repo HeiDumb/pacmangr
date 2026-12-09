@@ -474,6 +474,7 @@ def usage() -> str:
             "  managers             print detected package managers",
             "  cache status|clear   inspect or clear the local cache",
             "  doctor               check manager and cache availability",
+            "  self-update          update Pacmangr from the official GitHub repo",
             "  --version            print the version",
             "",
             "Run without a command to open the TUI.",
@@ -505,6 +506,10 @@ def run_cli(argv: list[str] | None = None) -> None:
             if argv[1] in {"-V", "--version"}:
                 print(f"{constants.APP_NAME} {constants.VERSION}")
                 raise SystemExit(0)
+            if argv[1] in {"self-update", "update-self"}:
+                from .self_update_cli import run_self_update
+
+                raise SystemExit(run_self_update())
             if argv[1] in {"--list-managers", "managers"}:
                 tools = Tools.detect()
                 print(tools.enabled_labels())
@@ -524,7 +529,7 @@ def run_cli(argv: list[str] | None = None) -> None:
                     )
                 except ValueError as exc:
                     print(
-                        f"usage: pacmangr {action} <package> [--source NAME] [--scope venv|user|system] [-y] [--dry-run]",
+                        f"usage: pacmangr {action} <package> [--source NAME] [--scope user|system|venv] [-y] [--dry-run]",
                         file=sys.stderr,
                     )
                     print(exc, file=sys.stderr)
