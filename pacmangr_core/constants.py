@@ -7,7 +7,7 @@ import shutil  # noqa: F401
 from pathlib import Path
 
 APP_NAME = "pacmangr"
-VERSION = "0.4.3"
+VERSION = "0.4"
 SPINNER = "|/-\\"
 MAX_RESULTS = 500
 APPIMAGE_SCAN_DEPTH = 4
