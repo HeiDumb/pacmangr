@@ -1366,6 +1366,13 @@ class PacmangrGUI(Gtk.Application):
         ):
             self.choose_pip_scope(item)
             return
+        if (
+            action == "install"
+            and item.source == "flatpak"
+            and install_scope is None
+        ):
+            self.choose_flatpak_scope(item)
+            return
 
         scope = install_scope or SETTINGS.get("pip_scope", "venv")
         command = (
@@ -1426,6 +1433,31 @@ class PacmangrGUI(Gtk.Application):
             except GLib.Error:
                 return
             scope = {1: "venv", 2: "user", 3: "system"}.get(response)
+            if scope:
+                self.confirm_action("install", install_scope=scope)
+
+        dialog.choose(self.window, None, finished)
+
+    def choose_flatpak_scope(self, item) -> None:
+        if not self.window:
+            return
+        dialog = Gtk.AlertDialog()
+        dialog.set_message(f"Install {item.title()} with Flatpak")
+        dialog.set_detail(
+            "Choose where Flatpak should install this app:\n\n"
+            "• User: Install for your account only (no system changes)\n"
+            "• System: Install for all users (may require authentication)"
+        )
+        dialog.set_buttons(["Cancel", "User", "System"])
+        dialog.set_cancel_button(0)
+        dialog.set_default_button(1)
+
+        def finished(alert: Gtk.AlertDialog, result) -> None:
+            try:
+                response = alert.choose_finish(result)
+            except GLib.Error:
+                return
+            scope = {1: "user", 2: "system"}.get(response)
             if scope:
                 self.confirm_action("install", install_scope=scope)
 

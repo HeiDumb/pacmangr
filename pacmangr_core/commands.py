@@ -66,7 +66,12 @@ def system_update_commands(
         elif tools.pacman and tools.privilege:
             commands.append(("pacman", [tools.privilege, tools.pacman, "-Syu"]))
     if source in {"all", "flatpak"} and tools.flatpak:
-        commands.append(("flatpak", [tools.flatpak, "update"]))
+        commands.extend(
+            [
+                ("flatpak user", [tools.flatpak, "update", "--user", "-y"]),
+                ("flatpak system", [tools.flatpak, "update", "--system", "-y"]),
+            ]
+        )
     if source in {"all", "apt"} and tools.apt and tools.privilege:
         commands.extend(
             [

@@ -1,6 +1,6 @@
 # Maintainer: HeiDumb <rockygehlot31@gmail.com>
 pkgname=pacmangr
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Unified terminal and GTK interface for native package managers"
 arch=('any')

@@ -136,7 +136,13 @@ class PackageItem:
             if not tools.flatpak:
                 return None
             remote = self.origin.split(",")[0].strip() or "flathub"
-            return [tools.flatpak, "install", remote, self.package_id]
+            command = [tools.flatpak, "install"]
+            if install_scope == "user":
+                command.append("--user")
+            elif install_scope == "system":
+                command.append("--system")
+            command.extend([remote, self.package_id])
+            return command
         if self.source == "apt":
             if tools.apt and tools.privilege:
                 return [tools.privilege, tools.apt, "install", self.package_id]

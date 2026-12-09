@@ -262,7 +262,8 @@ class GuiOperationCommandTests(unittest.TestCase):
         )
         commands = GUI.CORE.system_update_commands(tools)
         self.assertEqual(commands[0], ("pacman", ["/usr/bin/sudo", "/usr/bin/pacman", "-Syu"]))
-        self.assertEqual(commands[1], ("flatpak", ["/usr/bin/flatpak", "update"]))
+        self.assertEqual(commands[1], ("flatpak user", ["/usr/bin/flatpak", "update", "--user", "-y"]))
+        self.assertEqual(commands[2], ("flatpak system", ["/usr/bin/flatpak", "update", "--system", "-y"]))
 
     def test_escape_closes_the_gui_window(self):
         app = GUI.PacmangrGUI()
