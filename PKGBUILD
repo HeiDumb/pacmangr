@@ -20,7 +20,7 @@ optdepends=(
   'cargo: Rust crate support'
   'npm: Node package support'
   'python-pip: Python package support'
-  'pipx: Python application support'
+  'python-pipx: Python application support'
   'ruby: gem package support'
   'luarocks: Lua package support'
 )
@@ -31,19 +31,20 @@ sha256sums=('1b65411d5c75822a48aa9902c602c7be95e92ace5d0361d0542150c46fca94c6')
 package() {
   local srcdir_repo="$srcdir/pacmangr-$pkgver"
 
-  install -Dm755 "$srcdir_repo/pacmangr" \
-    "$pkgdir/usr/bin/pacmangr"
+  local libdir="$pkgdir/usr/lib/pacmangr"
 
-  install -Dm755 "$srcdir_repo/pacmangr-gui" \
-    "$pkgdir/usr/bin/pacmangr-gui"
+  # the launchers find their modules next to their real path, so the code
+  # goes in /usr/lib and /usr/bin only gets symlinks
+  install -Dm755 "$srcdir_repo/pacmangr" "$libdir/pacmangr"
+  install -Dm755 "$srcdir_repo/pacmangr-gui" "$libdir/pacmangr-gui"
 
-  install -d "$pkgdir/usr/bin/pacmangr_core"
-  install -m644 "$srcdir_repo"/pacmangr_core/*.py \
-    "$pkgdir/usr/bin/pacmangr_core/"
+  install -d "$libdir/pacmangr_core" "$libdir/pacmangr_gui"
+  install -m644 "$srcdir_repo"/pacmangr_core/*.py "$libdir/pacmangr_core/"
+  install -m644 "$srcdir_repo"/pacmangr_gui/*.py "$libdir/pacmangr_gui/"
 
-  install -d "$pkgdir/usr/bin/pacmangr_gui"
-  install -m644 "$srcdir_repo"/pacmangr_gui/*.py \
-    "$pkgdir/usr/bin/pacmangr_gui/"
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/lib/pacmangr/pacmangr "$pkgdir/usr/bin/pacmangr"
+  ln -s /usr/lib/pacmangr/pacmangr-gui "$pkgdir/usr/bin/pacmangr-gui"
 
   install -Dm644 "$srcdir_repo/io.github.hei.pacmangr.desktop" \
     "$pkgdir/usr/share/applications/io.github.hei.pacmangr.desktop"
