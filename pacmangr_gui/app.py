@@ -1709,9 +1709,7 @@ class PacmangrGUI(Gtk.Application):
                 or shutil.which("alacritty")
                 or shutil.which("xterm")
             )
-        backend = (
-            Path(CORE.__file__) if getattr(CORE, "__file__", None) else Path("pacmangr")
-        )
+        backend = Path(CORE.CLI_ENTRY_PATH)
         if not terminal:
             self.set_status("No terminal found.")
             return

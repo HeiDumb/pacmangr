@@ -1,18 +1,8 @@
-import importlib.machinery
-import importlib.util
 import queue
-import sys
 import unittest
-from pathlib import Path
 from unittest.mock import Mock
 
-
-SCRIPT = Path(__file__).resolve().parents[1] / "pacmangr"
-LOADER = importlib.machinery.SourceFileLoader("pacmangr_module", str(SCRIPT))
-SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
-MODULE = importlib.util.module_from_spec(SPEC)
-sys.modules[LOADER.name] = MODULE
-LOADER.exec_module(MODULE)
+import pacmangr_core as MODULE
 
 
 class SearchKeyTests(unittest.TestCase):

@@ -2,9 +2,11 @@
 __pycache__/
 *.py[cod]
 
+# Cargo build output
+/target/
+
 # Arch Linux makepkg output (root-level only)
 /pkg/
-/src/
 *.pkg.tar.*
 *.src.tar.*
 

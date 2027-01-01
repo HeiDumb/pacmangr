@@ -1,41 +1,13 @@
-"""Backend loading and shared constants for the pacmangr GTK front-end.
-
-The CLI/headless backend deliberately stays a single executable.  This module
-loads it from the directory next to the GUI package and keeps the exported
-``CORE`` module untouched so callers may still mutate backend attributes.
-"""
+"""Backend loading and shared constants for the pacmangr GTK front-end."""
 
 from __future__ import annotations
 
-import importlib.machinery
-import importlib.util
-import sys
-from pathlib import Path
-
-
-def _backend_path() -> Path:
-    here = Path(__file__).resolve()
-    candidates = (
-        here.parent.parent / "pacmangr",
-        here.parent / "pacmangr",
-    )
-    for candidate in candidates:
-        if candidate.is_file():
-            return candidate
-    return candidates[0]
+import pacmangr_core
 
 
 def load_core():
-    """Load the sibling ``pacmangr`` executable as a Python module."""
-    script = _backend_path()
-    loader = importlib.machinery.SourceFileLoader("pacmangr_gui_core", str(script))
-    spec = importlib.util.spec_from_loader(loader.name, loader)
-    if spec is None:
-        raise RuntimeError(f"Could not load pacmangr backend from {script}")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[loader.name] = module
-    loader.exec_module(module)
-    return module
+    """Return the bundled package backend used by the GTK interface."""
+    return pacmangr_core
 
 
 # The real backend module is exported directly (not proxied): tests and callers

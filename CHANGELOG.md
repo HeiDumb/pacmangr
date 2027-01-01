@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- Replaced the `pacmangr` TUI and CLI executable with the Rust implementation.
+- Kept the existing GTK desktop interface available through `pacmangr gui` and
+  the `pacmangr-gui` launcher.
+- Preserved the CLI command names, source selection, install scopes, dry-run,
+  cache, manager listing, diagnostics, and self-update entry points.
+- Updated Arch packaging and added source-install instructions for other Linux
+  distributions.
+
 ## 0.3.0
 
 - Added scriptable `install`, `remove`, and `update` CLI commands with native

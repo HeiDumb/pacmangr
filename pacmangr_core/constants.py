@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import os
 import re
 import shutil  # noqa: F401
 from pathlib import Path
 
 APP_NAME = "pacmangr"
-VERSION = "0.4"
+VERSION = "0.5.0"
 SPINNER = "|/-\\"
 MAX_RESULTS = 500
 APPIMAGE_SCAN_DEPTH = 4
@@ -26,7 +27,21 @@ SEARCH_TIMEOUT_SECONDS = {
 }
 CACHE_DB_PATH = Path.home() / ".cache" / APP_NAME / "pacmangr.sqlite"
 GIT_SOURCE_ROOT = Path.home()
-CLI_ENTRY_PATH = Path(__file__).resolve().parent.parent / "pacmangr"
+_INSTALL_ROOT = Path(__file__).resolve().parent.parent
+_configured_cli = os.environ.get("PACMANGR_CLI")
+CLI_ENTRY_PATH = (
+    Path(_configured_cli).expanduser()
+    if _configured_cli
+    else _INSTALL_ROOT / "pacmangr"
+)
+if not CLI_ENTRY_PATH.is_file():
+    for _candidate in (
+        _INSTALL_ROOT / "target" / "release" / "pacmangr",
+        _INSTALL_ROOT / "target" / "debug" / "pacmangr",
+    ):
+        if _candidate.is_file():
+            CLI_ENTRY_PATH = _candidate
+            break
 PIP_VENV_ROOT = Path.home() / ".local" / "share" / APP_NAME / "venvs"
 APPIMAGE_ROOT = Path.home() / "Applications"
 APPIMAGE_REGISTRY_PATH = Path.home() / ".local" / "share" / APP_NAME / "appimages.json"

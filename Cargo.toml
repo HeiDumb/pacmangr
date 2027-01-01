@@ -1,0 +1,22 @@
+[package]
+name = "pacmangr"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A Linux package manager with TUI and CLI interfaces"
+license = "MIT"
+
+[[bin]]
+name = "pacmangr"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+crossterm = "0.29"
+ratatui = "0.30"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true

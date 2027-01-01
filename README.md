@@ -1,104 +1,76 @@
-# pacmangr
+<p align="center">
+  <img src="assets/io.github.hei.pacmangr.png" alt="Pacmangr icon" width="128">
+</p>
 
-![Pacmangr](assets/showcase.gif)
+<h1 align="center">Pacmangr</h1>
 
-**One package-management front end for the package managers already on your
-computer.** Pacmangr is available as an interactive terminal UI, a GTK desktop
-application, and a scriptable command-line tool.
+<p align="center">
+  One fast Rust command for package search, installs, updates, and the familiar GTK desktop app.
+</p>
 
-It does not replace `pacman`, `apt`, `flatpak`, `yay`, `pip`, or another native
-tool. It discovers what is installed, gives those tools one searchable
-interface, and delegates every action back to the appropriate manager.
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-82b7a5?style=flat-square"></a>
+  <img alt="Rust" src="https://img.shields.io/badge/CLI-Rust-cb6b45?style=flat-square">
+  <img alt="GTK 4" src="https://img.shields.io/badge/desktop-GTK%204-6a8fbf?style=flat-square">
+</p>
 
-## What it does
+<h2 align="center">Screenshots</h2>
 
-- Search packages across detected system, universal, language, and developer
-  package managers.
-- Browse installed packages, package metadata, and available versions.
-- Install, remove, and update through the native manager that owns a package.
-- Run as a keyboard-first curses TUI, a full GTK 4 desktop application, or a
-  non-interactive CLI for scripts.
-- Navigate the desktop app with a slim, collapsible icon rail covering Browse &
-  Install, Installed, Updates, GitHub, Orphaned Packages, and Settings.
-- See full package details automatically when you select a result.
-- Theme the GTK app from your wallpaper with matugen (or follow an existing
-  Heilios scheme / fixed accent), so colours adapt to any desktop.
-- Update every detected source with a **single** authentication prompt.
-- Cache search results and installed-package data locally for a fast startup.
-- Show live operation progress, download speed, and ETA in the desktop app.
-- Use graphical polkit authentication for privileged GUI operations.
-- Keep the implementation organized as small `pacmangr_core/` and
-  `pacmangr_gui/` Python packages behind thin launcher scripts.
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/2027-01-01-215805_hyprshot.png" alt="Pacmangr TUI showing AppImage search results" width="560">
+      <br><sub>Browse AppImages in the terminal</sub>
+    </td>
+    <td align="center">
+      <img src="assets/2027-01-01-215921_hyprshot.png" alt="Pacmangr GTK updates screen" width="560">
+      <br><sub>Review updates in the desktop app</sub>
+    </td>
+  </tr>
+</table>
 
-## Interfaces
+Pacmangr brings the package managers already installed on your Linux system
+into one terminal interface and command line. The Rust CLI keeps the familiar
+`pacmangr` command, and `pacmangr gui` opens the existing Pacmangr GTK app.
 
-| Interface | Command | Best for |
-| --- | --- | --- |
-| Terminal UI | `pacmangr` | Fast keyboard-driven package management in a terminal |
-| Desktop app | `pacmangr-gui` | Searching, reviewing details, and managing packages graphically |
-| Headless CLI | `pacmangr <command>` | Scripts, aliases, automation, and dry runs |
+## What you can do
 
-## Requirements
+- Search packages across detected system and language package managers.
+- Install, remove, inspect, and update packages with each manager's own tools.
+- Browse installed packages, updates, GitHub projects, the full AppImage catalog,
+  and orphans.
+- Use the Rust TUI or the GTK desktop interface.
+- Preview CLI install, remove, and update commands with `--dry-run`.
+- Keep using the original `pacmangr-gui` launcher and desktop entry.
 
-### Core terminal interface
+Pacmangr works with tools such as pacman, yay, paru, APT, DNF, Zypper, APK,
+XBPS, Flatpak, Snap, Cargo, npm, pip, pipx, RubyGems, Homebrew, and Nix. A
+manager appears when its command is installed and available on `PATH`.
 
-- Linux or another supported Unix-like host
-- Python **3.10 or newer**
-- At least one package manager you want Pacmangr to use
-- A terminal with curses support for the interactive TUI
+## Install
 
-The terminal command uses only the Python standard library.
+Choose an install method below. Each section opens to show the full steps.
 
-### Desktop application
-
-The GTK app additionally needs:
-
-- GTK 4
-- PyGObject with GTK 4 bindings
-- A running graphical session
-- Polkit (`pkexec`) and a desktop polkit agent for system-level install,
-  removal, and update actions
-
-Optional extras:
-
-- `matugen` — generate the app palette from a wallpaper (Appearance settings)
-
-On Arch Linux, install the runtime requirements with:
+<details>
+<summary><strong>Arch Linux with yay</strong></summary>
 
 ```sh
-sudo pacman -S python python-gobject gtk4 polkit
+yay -S pacmangr
 ```
 
-The included Arch package declares the GUI dependencies automatically. Package
-names differ on other distributions; install their Python 3, GTK 4, PyGObject,
-and polkit equivalents.
+</details>
 
-### Supported backends
+<details>
+<summary><strong>Arch Linux with paru</strong></summary>
 
-Pacmangr only shows a backend after its executable is detected.
+```sh
+paru -S pacmangr
+```
 
-| Category | Backends |
-| --- | --- |
-| Arch | `pacman`, `yay`, `paru`, `pacseek`, `downgrade` |
-| Debian/Ubuntu | `apt`, `apt-cache`, `dpkg-query` |
-| Fedora/RHEL | `dnf` |
-| openSUSE | `zypper` |
-| Alpine / Void / Gentoo / Solus / Clear Linux | `apk`, `xbps`, `emerge`, `eopkg`, `swupd` |
-| Universal apps | `flatpak`, local AppImages |
-| Developer tools | `cargo`, `npm`, `pip`, `pipx`, `gem`, `luarocks` |
-| Other environments | `brew`, `nix-env`, `opkg`, FreeBSD `pkg`, `guix` |
-| Source repositories | Git URLs, managed directly under your home directory (`~/repository`) |
+</details>
 
-## Installation
-
-Pacmangr installs like a normal desktop application: the GUI launcher and its
-icon are added to the standard application and icon directories. It is not
-distributed as a Flatpak because a sandboxed app cannot safely operate the
-host's package managers, package databases, and polkit services.
-
-### Arch Linux package
-
-Build and install the included package:
+<details>
+<summary><strong>Arch Linux from this source checkout</strong></summary>
 
 ```sh
 git clone https://github.com/HeiDumb/pacmangr.git
@@ -106,12 +78,43 @@ cd pacmangr
 makepkg -si
 ```
 
-This installs `pacmangr`, `pacmangr-gui`, the desktop entry, and the Pacmangr
-icon.
+</details>
 
-### Install from source
+<details>
+<summary><strong>Debian or Ubuntu</strong></summary>
 
-For a user-local installation under `~/.local`:
+Rust 1.88 or newer is required. If the Rust packages in your distro repository
+are older, install a current stable toolchain with rustup first.
+
+```sh
+sudo apt update
+sudo apt install cargo rustc build-essential pkg-config libgtk-4-dev \
+  python3 python3-gi gir1.2-gtk-4.0 policykit-1 curl git make
+git clone https://github.com/HeiDumb/pacmangr.git
+cd pacmangr
+./scripts/install.sh --user
+```
+
+</details>
+
+<details>
+<summary><strong>Fedora</strong></summary>
+
+```sh
+sudo dnf install cargo rust gcc pkgconf-pkg-config gtk4-devel \
+  python3 python3-gobject polkit curl git make
+git clone https://github.com/HeiDumb/pacmangr.git
+cd pacmangr
+./scripts/install.sh --user
+```
+
+</details>
+
+<details>
+<summary><strong>Other Linux distributions</strong></summary>
+
+Install Rust 1.88 or newer, Cargo, a C compiler, Make, GTK 4, PyGObject, curl,
+and a Polkit authentication agent using your distribution's package names. Then run:
 
 ```sh
 git clone https://github.com/HeiDumb/pacmangr.git
@@ -119,245 +122,176 @@ cd pacmangr
 ./scripts/install.sh --user
 ```
 
-For a system-wide installation:
+</details>
+
+The source installer builds Pacmangr and places the command and desktop app
+under `~/.local`. For a system-wide source install, run
+`sudo ./scripts/install.sh` to install under `/usr/local`.
+
+## Start Pacmangr
 
 ```sh
-sudo make install
+pacmangr             # Rust TUI
+pacmangr gui         # GTK desktop app
+pacmangr-gui         # GTK desktop app launcher
 ```
 
-If the desktop launcher does not appear immediately after a user-local install,
-sign out and back in, or refresh your desktop environment's application cache.
-
-### Uninstall
-
-For a system-wide Makefile install:
-
-```sh
-sudo make uninstall
-```
-
-For a user-local install, remove the installed files:
-
-```sh
-rm -f ~/.local/bin/pacmangr ~/.local/bin/pacmangr-gui
-rm -f ~/.local/share/applications/io.github.hei.pacmangr.desktop
-rm -f ~/.local/share/icons/hicolor/512x512/apps/io.github.hei.pacmangr.png
-```
-
-## Quick start
-
-Open the desktop app from your launcher, or run either interface directly:
-
-```sh
-pacmangr
-pacmangr-gui
-```
-
-To check what Pacmangr can use on the current host:
+## CLI
 
 ```sh
 pacmangr managers
 pacmangr doctor
-```
 
-## How it works
-
-```text
-                 ┌──────────────────┐
-                 │  pacmangr GUI    │
-                 │  pacmangr TUI    │
-                 │  pacmangr CLI    │
-                 └────────┬─────────┘
-                          │
-                  shared Python backend
-                          │
-          detect tools ───┼─── cache search / installed data
-                          │
-      ┌───────────────────┼────────────────────┐
-      ▼                   ▼                    ▼
-   pacman/yay          flatpak              apt/dnf/etc.
-      │                   │                    │
-      └───────────────────┴────────────────────┘
-                          │
-                  host package databases
-```
-
-The executable `pacmangr` and `pacmangr-gui` files are thin launchers. All logic
-lives in the importable `pacmangr_core/` and `pacmangr_gui/` packages, split by
-responsibility (constants, models, cache, parsers, backends, operations, TUI,
-CLI; and for the GUI: app, sidebar, views, details, operations, settings, theme,
-widgets). Pacmangr constructs and runs each native manager's normal command
-rather than reimplementing package installation. It keeps a local SQLite cache at
-`~/.cache/pacmangr/pacmangr.sqlite` to make search and installed-package views
-responsive; clearing the cache never removes installed packages.
-
-## Desktop app guide
-
-1. Start **Pacmangr** from your application launcher or run `pacmangr-gui`.
-2. Use the slim icon rail on the left to pick a view: **Browse & Install**,
-   **Installed**, **Updates**, **GitHub**, **Orphaned Packages**, or **Settings**
-   at the bottom. Hover an icon for its name; `Ctrl+B` collapses or restores the
-   rail.
-3. In **Browse & Install**, choose a source or leave it on **All sources**, then
-   search (the source selector sits right beside the search bar). Selecting a
-   result shows its details automatically — package metadata, or a repository's
-   `README.md` for GitHub results.
-4. Use **Install**, **Reinstall**, or **Remove** from the detail pane. **Versions**
-   and **Files** are available there too.
-5. **Updates** lists available upgrades and updates every detected source with
-   one authentication prompt.
-6. **GitHub** searches public repositories (or accepts a pasted Git URL), shows
-   each repository's `README.md` in the details pane, and can clone/install it
-   through Pacmangr's git source.
-7. **Orphaned Packages** lists unused dependencies and can remove them safely.
-
-Backend and cache diagnostics, cache clearing, export, and the full theme and
-behaviour options live in **Settings**, organized into categorized pages. The
-app allows one package operation at a time and displays its command output and
-progress in the details pane. The window keeps whatever size you choose: switching
-views or loading content never resizes it, and your geometry is restored on the
-next launch. **Settings → Updates** can check for Pacmangr commits on GitHub at
-launch and every six hours, then update a user-local installation automatically.
-The package manager's **Cancel** button stops an active install, removal, or update.
-
-Privileged operations use polkit, so a graphical authentication prompt appears
-when the native manager needs administrator access. Update-all wraps all native
-update commands in a single authenticated invocation (or one cached `sudo`
-authorization) so you are only asked once. Flatpak actions do not need host root
-access when the selected Flatpak installation is user-scoped.
-
-## Terminal UI guide
-
-Run `pacmangr` with no arguments to open the curses interface.
-
-| Key | Action |
-| --- | --- |
-| `/` | Search packages, or filter the installed view |
-| `s` | Open package search |
-| `i` | Show installed packages |
-| `Space` | Select or clear the focused package |
-| `a` / `c` | Select all visible packages / clear selections |
-| `Enter` | Install the focused or selected packages |
-| `x` | Remove the focused installed package(s) |
-| `u` | Update detected package sources |
-| `v` / `V` | Show package information / available versions |
-| `r` | Refresh the active view |
-| `l` | Open the log view |
-| `?` | Show help |
-| `q` | Quit |
-
-The TUI asks for a sudo password only when its native command needs elevated
-access. Read each native manager prompt before accepting it.
-
-## Command-line usage
-
-The headless commands are intended for scripts and repeatable workflows.
-
-```sh
-# Discover available package sources
-pacmangr managers
-pacmangr doctor
-
-# Search and inspect
 pacmangr find firefox
 pacmangr installed python
 pacmangr info pacman
 pacmangr versions firefox
 
-# Preview a native action before running it
 pacmangr install firefox --source pacman --dry-run
 pacmangr remove firefox --source pacman --dry-run
 pacmangr update flatpak --dry-run
 
-# Run a confirmed operation
 pacmangr install org.mozilla.firefox --source flatpak --yes
 pacmangr update --yes
+pacmangr cache status
 ```
 
-`--source` selects a detected manager, such as `pacman`, `yay`, `flatpak`, or
-`nix`. `--dry-run` prints the native command without running it. `-y` and
-`--yes` pass the appropriate non-interactive confirmation flag to the selected
-backend where one is supported.
+`--source` selects one detected manager, for example `pacman`, `yay`,
+`flatpak`, or `nix`. `--dry-run` prints commands without starting them.
+`-y` and `--yes` pass the manager's non-interactive confirmation flag.
+Pip installs accept `--scope venv`, `--scope user`, or `--scope system`.
 
-### Pip and Git sources
+Run `pacmangr --help` for the full command list. Run `pacmangr search QUERY`
+to open the TUI with a search already entered.
 
-Pip installs can use an isolated virtual environment (recommended), the current
-user's package location, or the system site-packages:
+## TUI keys
 
-```sh
-pacmangr install requests --source pip --scope venv
-pacmangr install requests --source pip --scope user
-pacmangr install requests --source pip --scope system
-```
-
-Git URLs are cloned or fast-forwarded directly under your home directory. For
-example, `https://github.com/owner/project.git` is stored at `~/project` (with
-a collision-safe owner-qualified name if that path already belongs to another
-repository):
-
-```sh
-pacmangr install https://github.com/owner/project.git --source git
-```
-
-Pacmangr does **not** automatically execute a repository's build, install, or
-hook scripts. Review a repository before running its instructions yourself.
-
-## Safety and scope
-
-- Pacmangr never substitutes its own package database for the host manager.
-- Each backend remains responsible for dependency resolution, signatures,
-  repositories, and rollback behavior.
-- Nix operations use a detected imperative profile only; Pacmangr does not edit
-  NixOS or Home Manager declarations.
-- Package actions can change the host system. Use `--dry-run`, inspect details,
-  and keep backups appropriate for your distribution.
-- Cache clearing affects only `~/.cache/pacmangr`.
-
-## Troubleshooting
-
-| Symptom | What to check |
+| Key | Action |
 | --- | --- |
-| A source is missing | Run `pacmangr managers`; install the native backend and restart Pacmangr. |
-| GUI does not start | Confirm GTK 4 and PyGObject are installed, then run `pacmangr-gui` from a terminal for the error. |
-| No authentication dialog | Install and start a graphical polkit agent, and confirm `pkexec` is available. |
-| Multiple password prompts on update | Keep `pkexec` available; update-all uses one authenticated invocation. Without it, a cached `sudo` authorization is requested once. |
-| Theme does not match wallpaper | Install `matugen`, choose a wallpaper in **Settings → Appearance & Theme**, and select **Matugen from wallpaper**. |
-| GitHub search shows a rate-limit message | The unauthenticated GitHub API allows limited requests per hour; wait or paste a Git URL directly. |
-| Search data seems stale | Use **Settings → Advanced & Diagnostics → Clear local cache** or `pacmangr cache clear`, then search again. |
-| An action fails | Read the native manager's output in the details/log view; Pacmangr reports the underlying tool's result. |
+| `1`–`7` | Switch views |
+| `←` / `→` or `Tab` | Move focus between sections |
+| Arrow keys | Move through the focused area |
+| `F2` or `/` | Edit the search |
+| `F3` | Review selected packages |
+| `F4` | Choose a package manager |
+| `F9` | Filter all, installed, or available packages |
+| `F10` | Toggle name-only matching |
+| `Space` / `Insert` | Add a row to the selection |
+| `Enter` | Install selected packages or open the selected item |
+| `Delete` | Remove selected installed packages after review |
+| `F5` | Refresh the current view |
+| `F6` | Review a full system update |
+| `F1` or `?` | Show help |
+| `Ctrl+C` or `q` | Quit |
 
-## Development
-
-Run the local checks before contributing:
+## Build and contribute
 
 ```sh
+cargo build --release --locked
 make check
 ```
 
-This compiles both entry points, runs unit tests, and checks their
-non-interactive commands.
-
-Source layout:
-
-```text
-pacmangr          # thin TUI/CLI launcher
-pacmangr-gui      # thin GTK launcher
-pacmangr_core/    # constants, models, cache, parsers, backends, operations, tui, cli
-pacmangr_gui/     # app, sidebar, views, details, operations, settings, theme, widgets
-backup/           # original monolithic files, kept for reference
-tests/            # unit tests load the launchers through SourceFileLoader
-```
-
-To validate the Arch packaging metadata and sources:
-
-```sh
-makepkg --verifysource
-```
+The GTK interface remains the Pacmangr desktop app. Its existing screens and
+settings are kept alongside the Rust command line so users can move between
+the terminal and desktop interfaces without changing how Pacmangr looks.
 
 ## License
 
 Pacmangr is licensed under the [MIT License](LICENSE).
 
-### Wallpaper-derived colors
+## How Pacmangr works
 
-When available, the GTK interface follows the Caelestia color scheme and reloads it while running. If no Caelestia scheme exists, it falls back to the Helios scheme or the built-in colors. A custom integration may publish temporary wallpaper preview colors to `~/.local/state/caelestia/wallpaper/preview-scheme.json`; Pacmangr uses that file until it is removed. Stock Caelestia does not currently publish this preview file, so browsing previews requires a separate Caelestia integration.
+```mermaid
+flowchart TD
+    User([You])
+
+    subgraph Interfaces
+        CLI["Rust CLI<br/>pacmangr find / install / update"]
+        TUI["Rust TUI<br/>pacmangr"]
+        GUI["GTK desktop app<br/>pacmangr gui"]
+    end
+
+    subgraph Pacmangr
+        Rust["Rust search and package operations"]
+        Desktop["GTK screens and desktop backend"]
+        Cache[("Desktop cache and preferences")]
+    end
+
+    subgraph Host system
+        Managers["Installed native tools<br/>pacman · yay · apt · flatpak · pip · …"]
+        Databases[("Native package databases")]
+    end
+
+    User --> CLI
+    User --> TUI
+    User --> GUI
+    CLI --> Rust
+    TUI --> Rust
+    GUI --> Desktop
+    Desktop <--> Cache
+    Rust --> Managers
+    Desktop --> Managers
+    Managers --> Databases
+```
+
+### Two ways to use the same app
+
+- `pacmangr` starts the Rust terminal interface. It supports keyboard-driven
+  package search, installed packages, updates, GitHub repositories, AppImages,
+  orphans, and activity.
+- `pacmangr gui` opens the GTK desktop interface. `pacmangr-gui` remains
+  available as a direct launcher, and the desktop entry opens this same app.
+- Commands such as `pacmangr find`, `install`, `remove`, and `update` are
+  designed for scripts and terminal use.
+
+### Finding packages
+
+Pacmangr checks which package-manager commands are installed and available on
+`PATH`. It searches those sources and shows where each result comes from. The
+`--source` option narrows an operation to one manager, such as `pacman`, `yay`,
+`flatpak`, or `nix`. The Rust TUI also lets you filter by installed status and
+choose name-only matching.
+
+The AppImages view loads the full AppImageHub feed alongside files found in
+common local folders. Press `/` to filter it and search OpenDesktop's community
+AppImage listings too. Beeper is included through its official Linux download
+source because it is not listed in those catalogs. Downloads go into
+`~/Applications`. AppImage publishing has no single universal registry, so this
+combines the available catalogs with official direct-download sources when a
+publisher provides one.
+
+### Installing, removing, and updating
+
+Pacmangr builds the normal command for the selected manager and runs that
+manager. The manager remains responsible for package databases, dependency
+resolution, signatures, and system changes. Use `--dry-run` to inspect a CLI
+command first. `-y` or `--yes` supplies the manager's non-interactive
+confirmation option when supported.
+
+Pip installs can use an isolated virtual environment, the current user's
+packages, or system packages. Git repositories and AppImages use dedicated
+handling so Pacmangr can track and manage them. Pacmangr does not run build or
+install scripts from cloned repositories.
+
+### Permissions and authentication
+
+Package managers may need administrator access for system-wide changes. The
+terminal interface runs the selected manager and displays its output. The GTK
+app uses graphical Polkit authentication when available. User-scoped Flatpak
+and pip operations can avoid system privileges where the manager supports it.
+
+### Cache and saved settings
+
+The Rust TUI keeps search and view data for the current session. The desktop
+app also maintains a local SQLite cache at
+`~/.cache/pacmangr/pacmangr.sqlite`; `pacmangr cache status` shows its location
+and contents, and `pacmangr cache clear` clears that cache. GUI preferences and
+theme settings are stored in the user's configuration directory.
+
+### What gets installed
+
+The `pacmangr` executable is the Rust CLI and TUI. The GTK launcher, Python
+modules used by the existing desktop interface, icon, and desktop entry are
+installed beside it. Arch packages place these under `/usr/lib/pacmangr` and
+link the commands from `/usr/bin`. A user-local source install uses
+`~/.local/lib/pacmangr` and `~/.local/bin` instead.
