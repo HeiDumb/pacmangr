@@ -1,13 +1,1 @@
-# Python bytecode and caches
-__pycache__/
-*.py[cod]
-
-# Arch Linux makepkg output (root-level only)
-/pkg/
-/src/
-*.pkg.tar.*
-*.src.tar.*
-
-# Local build/archive artifacts
-*.tar.gz
-*.tar.zst
+/target
