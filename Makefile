@@ -36,6 +36,7 @@ check:
 	cargo test --locked
 	python3 -m compileall -q pacmangr_core pacmangr_gui pacmangr-gui
 	python3 -m unittest discover -s tests -v
+	cargo build --locked
 	./target/debug/pacmangr --version
 	./target/debug/pacmangr --help
 	./target/debug/pacmangr cache status
