@@ -8,6 +8,8 @@
   One fast Rust command for package search, installs, updates, and the familiar GTK desktop app.
 </p>
 
+<p align="center"><a href="https://heidumb.github.io/pacmangr/">Visit the Pacmangr project site ↗</a></p>
+
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-82b7a5?style=flat-square"></a>
   <img alt="Rust" src="https://img.shields.io/badge/CLI-Rust-cb6b45?style=flat-square">
